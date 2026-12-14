@@ -15,12 +15,34 @@ You choose when it runs. The skill sets `disable-model-invocation: true`, so Cla
 ## Prerequisites
 
 - [Claude Code](https://code.claude.com/docs/en/setup), installed and signed in
-- Git, to clone and update this repo
+- Git, only if you install from a clone
 - Node.js, only if you want to run the [smoke tests](docs/smoke-tests.md)
 
 ## Install
 
-Clone the repo and stay in its folder for the commands below. They work the same in both shells:
+### One command
+
+Run this in a terminal to install the skill for every project on this machine.
+
+Windows PowerShell:
+
+```powershell
+irm https://raw.githubusercontent.com/cbevss/claude-do-task/main/install.ps1 | iex
+```
+
+macOS/Linux:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/cbevss/claude-do-task/main/install.sh | bash
+```
+
+This covers Claude Code in the terminal and the Code tab in the Claude desktop app, because both read the same skills folder on your computer. Chat and Cowork don't read that folder. They use the skills saved to your Claude account.
+
+The command downloads a script and runs it, so you may want to read [`install.ps1`](install.ps1) or [`install.sh`](install.sh) first. The script writes only to the `do-task` skill folder, and it backs up a `SKILL.md` that differs from the new one. It doesn't add the [standing instructions](#optional-standing-instructions).
+
+### From a clone
+
+Use this if you want to read the files first or install the skill in a single project. Clone the repo and stay in its folder for the commands below:
 
 ```text
 git clone https://github.com/cbevss/claude-do-task.git
@@ -29,7 +51,7 @@ cd claude-do-task
 
 To try the skill without installing it, start `claude` in this folder. The repo's own copy loads there.
 
-### Global: every project on this machine
+#### Global: every project on this machine
 
 The commands use `CLAUDE_CONFIG_DIR` if you set it, and `~/.claude` otherwise. An existing `SKILL.md` is backed up next to the new one.
 
@@ -52,7 +74,7 @@ if [ -f "$dest/SKILL.md" ]; then cp "$dest/SKILL.md" "$dest/SKILL.md.$(date +%Y%
 cp .claude/skills/do-task/SKILL.md "$dest/SKILL.md"
 ```
 
-### Per project: one repository
+#### Per project: one repository
 
 Change the first line to your project's path. Commit the new file in that project if you want your team to have it.
 
@@ -140,13 +162,15 @@ fi
 
 ## Update
 
-In your clone, pull the latest version, then run the same install commands again:
+Run the one-command install again. If nothing has changed, it says so and leaves the file alone.
+
+If you installed from a clone, pull the latest version there, then run the same install commands again:
 
 ```text
 git pull
 ```
 
-The install commands back up the previous `SKILL.md` each time. Delete the `.bak` files when you no longer need them.
+Backups are saved next to `SKILL.md`. Delete the `.bak` files when you no longer need them.
 
 ## Uninstall
 
@@ -179,6 +203,7 @@ If you added the standing instructions, open your user-level `CLAUDE.md` and del
 ## Contents
 
 - [`.claude/skills/do-task/SKILL.md`](.claude/skills/do-task/SKILL.md): the skill, and its only copy in this repo
+- [`install.ps1`](install.ps1) and [`install.sh`](install.sh): the one-command installers
 - [`docs/smoke-tests.md`](docs/smoke-tests.md): a small fixture, test prompts, and expected results
 
 ## License
